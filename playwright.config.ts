@@ -27,7 +27,16 @@ const pwConfig: PlaywrightTestConfig = {
     },
   ],
   webServer: {
-    command: `make start-dist DATABASE_NAME=${process.env.DATABASE_NAME + '_test'} PORT=${port}`,
+    // Adaptação do fork: o original chamava `make start-dist ...`, que não existe no Windows.
+    // `npm run start` com variáveis de ambiente tem o mesmo efeito e é multiplataforma.
+    command: 'npm run start',
+    env: {
+      DATABASE_NAME: process.env.DATABASE_NAME + '_test',
+      PORT: String(port),
+      // O cálculo de dias úteis só fica correto com o servidor em UTC (como no CI
+      // do projeto). No fuso America/Sao_Paulo, 04/03 a 06/03 vira "2 jours" (ver relatório).
+      TZ: process.env.SERVER_TZ || 'UTC',
+    },
     reuseExistingServer: !process.env.CI,
     url: `http://localhost:${port}`,
   },
