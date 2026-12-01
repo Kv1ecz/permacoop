@@ -16,7 +16,12 @@ const pwConfig: PlaywrightTestConfig = {
     browserName: "firefox",
     headless: true,
     screenshot: "only-on-failure",
-    video: "on-first-retry",
+    // T3: RECORD_VIDEO=1 grava todos os testes (usado no vídeo de demonstração) e
+    // SLOWMO=<ms> desacelera as ações para ficarem visíveis (ex.: com --headed).
+    video: process.env.RECORD_VIDEO
+      ? { mode: "on", size: { width: 1280, height: 720 } }
+      : "on-first-retry",
+    launchOptions: { slowMo: Number(process.env.SLOWMO || 0) },
   },
   projects: [
     { name: 'setup', testMatch: /.*\.setup\.js/ },

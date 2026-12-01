@@ -7,7 +7,7 @@ module.exports = {
   modulePaths: ['<rootDir>/'],
   testRegex: 'test/integration/.*\\.integration\\.ts$',
   transform: {
-    '^.+\\.(t|j)s$': 'ts-jest'
+    '^.+\\.ts$': 'ts-jest'
   },
   testEnvironment: 'node',
   globalSetup: '<rootDir>/test/integration/global-setup.js',
